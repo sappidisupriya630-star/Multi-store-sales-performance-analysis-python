@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Analysis</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 30px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+            width: 80%;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        th {
+            background: lightgray;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>📊 Sales Analysis</h2>
+
+    <button onclick="analyze()">Analyze Data</button>
+
+    <h3>Results:</h3>
+    <p id="store"></p>
+    <p id="product"></p>
+
+    <h3>Data Table</h3>
+    <table id="table"></table>
+</div>
+
+<script>
+function analyze() {
+
+    let data = [
+        {store:'A', product:'P1', sales:1000},
+        {store:'A', product:'P2', sales:1500},
+        {store:'B', product:'P1', sales:800},
+        {store:'B', product:'P2', sales:1200},
+        {store:'C', product:'P1', sales:500},
+        {store:'C', product:'P2', sales:700},
+        {store:'A', product:'P3', sales:2000},
+        {store:'B', product:'P3', sales:1800},
+        {store:'C', product:'P3', sales:1600}
+    ];
+
+    let storeSales = {};
+    let productSales = {};
+
+    data.forEach(d => {
+        storeSales[d.store] = (storeSales[d.store] || 0) + d.sales;
+        productSales[d.product] = (productSales[d.product] || 0) + d.sales;
+    });
+
+    let bestStore = Object.keys(storeSales).reduce((a,b)=> storeSales[a] > storeSales[b] ? a : b);
+    let bestProduct = Object.keys(productSales).reduce((a,b)=> productSales[a] > productSales[b] ? a : b);
+
+    document.getElementById("store").innerText = "Best Store: " + bestStore;
+    document.getElementById("product").innerText = "Best Product: " + bestProduct;
+
+    // Create Table
+    let table = "<tr><th>Store</th><th>Product</th><th>Sales</th></tr>";
+    data.forEach(d => {
+        table += `<tr>
+                    <td>${d.store}</td>
+                    <td>${d.product}</td>
+                    <td>${d.sales}</td>
+                  </tr>`;
+    });
+
+    document.getElementById("table").innerHTML = table;
+}
+</script>
+
+</body>
+</html>
